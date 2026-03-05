@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cumplimiento Mesiánico: Análisis Interactivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals & Historical Accents (Stone, Amber, Slate) -->
+    <!-- Application Structure Plan: The SPA uses a dashboard-like thematic structure. 
+         1. Hero/Intro sets the context. 
+         2. "El Panorama Estadístico" uses a chart to show the distribution of prophecy types, making the sheer volume digestible. 
+         3. "Probabilidad Matemática" introduces a quantitative analysis of fulfillment. 
+         4. "Explorador de Profecías" provides a user-driven, filterable matrix to drill down into specific Old Testament texts and their New Testament fulfillments. This allows non-linear exploration of a traditionally linear text. -->
+    <!-- Visualization & Content Choices: 
+         - Goal: Show distribution of prophecies -> Viz: Doughnut Chart (Chart.js) -> Interaction: Hover for exact counts -> Justification: Clearly shows the breadth of predictions across different life stages. 
+         - Goal: Detailed comparison -> Viz: Filterable Grid of Cards (HTML/CSS/JS) -> Interaction: Category tabs filter the view -> Justification: Prevents cognitive overload by allowing users to focus on one theme (e.g., "Nacimiento") at a time. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* stone-50 */
+            color: #1c1917; /* stone-900 */
+        }
+
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+
+        .tab-active {
+            background-color: #b45309; /* amber-700 */
+            color: white;
+            border-color: #b45309;
+        }
+        .tab-inactive {
+            background-color: transparent;
+            color: #57534e; /* stone-600 */
+            border-color: #d6d3d1; /* stone-300 */
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Header Section -->
+    <header class="bg-stone-900 text-stone-50 py-16 px-4 md:px-8 border-b-4 border-amber-700">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center space-x-4 mb-4">
+                <span class="text-4xl">📜</span>
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-amber-500">El Mesías Prometido</h1>
+            </div>
+            <p class="text-lg md:text-xl text-stone-300 max-w-3xl mt-4 font-light leading-relaxed">
+                Un análisis interactivo de las profecías del Antiguo Testamento que anticipaban la llegada, la obra y el destino del Mesías, y cómo los registros históricos y bíblicos documentan su cumplimiento en la figura de Jesús de Nazaret.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-6xl mx-auto px-4 py-12 md:px-8 space-y-20">
+
+        <!-- Introduction Section -->
+        <section id="introduccion" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-stone-800 mb-6 border-b pb-2 border-stone-200">El Propósito de las Profecías</h2>
+                <p class="text-stone-600 mb-4 leading-relaxed">
+                    Esta sección introduce el marco conceptual del reporte. Durante siglos, los textos hebreos (el Antiguo Testamento) registraron docenas de predicciones específicas sobre un libertador futuro, conocido como el "Ungido" o Mesías. 
+                </p>
+                <p class="text-stone-600 leading-relaxed">
+                    El propósito de estas profecías no era solo predecir el futuro, sino establecer una "huella dactilar" divina que permitiera a la humanidad identificar inequívocamente al Mesías cuando llegara. Estas abarcan su linaje, su lugar de nacimiento, la naturaleza de su ministerio, y los detalles exactos de su sufrimiento, muerte y resurrección.
+                </p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="text-xl font-bold text-amber-800 mb-4 flex items-center gap-2">
+                    <span>⚖️</span> La Improbabilidad Matemática
+                </h3>
+                <p class="text-sm text-stone-600 mb-4">
+                    Para entender la magnitud del cumplimiento profético, interactúe con el siguiente panel. El matemático Peter Stoner analizó la probabilidad de que un solo hombre cumpliera accidentalmente solo unas pocas de estas profecías.
+                </p>
+                <div class="bg-stone-50 p-4 rounded-lg text-center border border-stone-200">
+                    <p class="text-stone-500 text-sm font-semibold uppercase tracking-wider mb-2">Probabilidad de cumplir solo 8 profecías</p>
+                    <p class="text-4xl font-bold text-stone-800 font-mono tracking-tighter">1 en 10<sup class="text-2xl">17</sup></p>
+                    <p class="text-xs text-stone-400 mt-2">Equivalente a cubrir el estado de Texas con monedas de plata hasta 60 cm de altura, marcar una, y que un hombre ciego la encuentre en el primer intento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section id="distribucion" class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h2 class="text-3xl font-bold text-stone-800 mb-4 text-center">Distribución de las Profecías Mesiánicas</h2>
+            <p class="text-center text-stone-500 max-w-2xl mx-auto mb-10">
+                Este gráfico clasifica una selección de las profecías más significativas en cinco categorías clave de la vida de Jesús. Pase el cursor sobre los segmentos para ver la proporción de enfoques temáticos.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <div class="chart-container">
+                        <canvas id="prophecyChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-stone-50 transition-colors">
+                        <div class="text-2xl mt-1">👑</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Linaje y Origen</h4>
+                            <p class="text-sm text-stone-600">Predicciones sobre su ascendencia (Tribu de Judá, Casa de David).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-stone-50 transition-colors">
+                        <div class="text-2xl mt-1">⭐</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Nacimiento</h4>
+                            <p class="text-sm text-stone-600">Detalles de su encarnación (Belén, nacimiento virginal).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-stone-50 transition-colors">
+                        <div class="text-2xl mt-1">🕊️</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Ministerio y Obras</h4>
+                            <p class="text-sm text-stone-600">Su mensaje, milagros y la forma en que sería recibido.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-stone-50 transition-colors">
+                        <div class="text-2xl mt-1">✝️</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Sacrificio y Muerte</h4>
+                            <p class="text-sm text-stone-600">Las profecías más detalladas: traición, juicio, crucifixión y sepultura.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-stone-50 transition-colors">
+                        <div class="text-2xl mt-1">✨</div>
+                        <div>
+                            <h4 class="font-bold text-stone-800">Resurrección y Victoria</h4>
+                            <p class="text-sm text-stone-600">La superación de la muerte y su ascensión al trono eterno.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Explorer Section -->
+        <section id="explorador">
+            <h2 class="text-3xl font-bold text-stone-800 mb-4">Explorador Interactivo de Profecías</h2>
+            <p class="text-stone-600 mb-8 max-w-3xl">
+                Utilice los filtros a continuación para explorar profecías específicas. Esta matriz compara directamente el texto anticipatorio del Antiguo Testamento con el registro de su cumplimiento en el Nuevo Testamento. Haga clic en los botones para filtrar por categoría.
+            </p>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-2 mb-8" id="filter-container">
+                <button onclick="filterProphecies('Todas')" class="filter-btn tab-active px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Todas">Todas</button>
+                <button onclick="filterProphecies('Linaje')" class="filter-btn tab-inactive px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Linaje">👑 Linaje</button>
+                <button onclick="filterProphecies('Nacimiento')" class="filter-btn tab-inactive px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Nacimiento">⭐ Nacimiento</button>
+                <button onclick="filterProphecies('Ministerio')" class="filter-btn tab-inactive px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Ministerio">🕊️ Ministerio</button>
+                <button onclick="filterProphecies('Sacrificio')" class="filter-btn tab-inactive px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Sacrificio">✝️ Sacrificio</button>
+                <button onclick="filterProphecies('Victoria')" class="filter-btn tab-inactive px-5 py-2 rounded-full font-semibold text-sm transition-all border" data-filter="Victoria">✨ Victoria</button>
+            </div>
+
+            <!-- Prophecy Grid -->
+            <div id="prophecy-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be injected here by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 text-center border-t border-stone-800 mt-12">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-2xl font-bold text-amber-600 mb-4 serif-font">Síntesis Conclusiva</h2>
+            <p class="mb-6 leading-relaxed">
+                La convergencia de docenas de profecías específicas, escritas por diferentes autores a lo largo de más de un milenio, encontrando su cumplimiento en un solo individuo histórico —Jesús de Nazaret— presenta un caso extraordinario. La arquitectura de esta información sugiere un diseño intencional que trasciende la coincidencia estadística.
+            </p>
+            <p class="text-sm uppercase tracking-wider text-stone-500">Documento de Análisis Interactivo &copy; 2024</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Storage: Array of objects containing the source report data
+        const prophecyData = [
+            {
+                category: 'Linaje',
+                icon: '👑',
+                topic: 'Descendiente de Abraham',
+                otRef: 'Génesis 12:3',
+                otText: '"...y serán benditas en ti todas las familias de la tierra."',
+                ntRef: 'Mateo 1:1',
+                ntText: 'Libro de la genealogía de Jesucristo, hijo de David, hijo de Abraham.',
+                notes: 'El Mesías debía traer bendición universal a través de la línea de Abraham.'
+            },
+            {
+                category: 'Linaje',
+                icon: '👑',
+                topic: 'Tribu de Judá',
+                otRef: 'Génesis 49:10',
+                otText: 'No será quitado el cetro de Judá... hasta que venga Siloh (el pacificador).',
+                ntRef: 'Hebreos 7:14',
+                ntText: 'Porque manifiesto es que nuestro Señor vino de la tribu de Judá...',
+                notes: 'Limitó la descendencia a una de las doce tribus de Israel.'
+            },
+            {
+                category: 'Linaje',
+                icon: '👑',
+                topic: 'Casa de David',
+                otRef: 'Jeremías 23:5',
+                otText: 'Levantaré a David renuevo justo, y reinará como Rey...',
+                ntRef: 'Lucas 1:32',
+                ntText: '...y el Señor Dios le dará el trono de David su padre.',
+                notes: 'El linaje real se estrecha a la familia del Rey David.'
+            },
+            {
+                category: 'Nacimiento',
+                icon: '⭐',
+                topic: 'Nacimiento Virginal',
+                otRef: 'Isaías 7:14',
+                otText: 'He aquí que la virgen concebirá, y dará a luz un hijo, y llamará su nombre Emanuel.',
+                ntRef: 'Mateo 1:18',
+                ntText: '...antes que se juntasen, se halló que había concebido del Espíritu Santo.',
+                notes: 'Una señal única de intervención divina en su encarnación.'
+            },
+            {
+                category: 'Nacimiento',
+                icon: '⭐',
+                topic: 'Nacido en Belén',
+                otRef: 'Miqueas 5:2',
+                otText: 'Pero tú, Belén Efrata... de ti me saldrá el que será Señor en Israel.',
+                ntRef: 'Mateo 2:1',
+                ntText: 'Cuando Jesús nació en Belén de Judea en días del rey Herodes...',
+                notes: 'Especificó la ciudad exacta del nacimiento, a pesar de que sus padres vivían en Nazaret.'
+            },
+            {
+                category: 'Ministerio',
+                icon: '🕊️',
+                topic: 'Precedido por un Mensajero',
+                otRef: 'Isaías 40:3',
+                otText: 'Voz que clama en el desierto: Preparad camino a Jehová...',
+                ntRef: 'Juan 1:23',
+                ntText: 'Dijo: Yo soy la voz de uno que clama en el desierto (Juan el Bautista)...',
+                notes: 'Anunciaba la llegada inminente a través de un precursor.'
+            },
+            {
+                category: 'Ministerio',
+                icon: '🕊️',
+                topic: 'Ministerio de Sanidad',
+                otRef: 'Isaías 35:5-6',
+                otText: 'Entonces los ojos de los ciegos serán abiertos... el cojo saltará como un ciervo.',
+                ntRef: 'Mateo 11:4-5',
+                ntText: 'Id, y haced saber a Juan... Los ciegos ven, los cojos andan...',
+                notes: 'Milagros específicos actuarían como credenciales de su identidad.'
+            },
+            {
+                category: 'Ministerio',
+                icon: '🕊️',
+                topic: 'Entrada Triunfal',
+                otRef: 'Zacarías 9:9',
+                otText: 'He aquí tu rey vendrá a ti, justo y salvador, humilde, y cabalgando sobre un asno...',
+                ntRef: 'Juan 12:13-14',
+                ntText: 'Tomaron ramas de palmera... y halló Jesús un asnillo, y montó sobre él.',
+                notes: 'Presentación pública oficial como Rey, contrastando humildad con majestad.'
+            },
+            {
+                category: 'Sacrificio',
+                icon: '✝️',
+                topic: 'Traicionado por un Amigo',
+                otRef: 'Salmos 41:9',
+                otText: 'Aun el hombre de mi paz, en quien yo confiaba... alzó contra mí el calcañar.',
+                ntRef: 'Marcos 14:10',
+                ntText: 'Entonces Judas Iscariote, uno de los doce, fue a los principales sacerdotes para entregárselo.',
+                notes: 'Predicción de la traición íntima.'
+            },
+            {
+                category: 'Sacrificio',
+                icon: '✝️',
+                topic: 'Vendido por 30 piezas de plata',
+                otRef: 'Zacarías 11:12',
+                otText: '...y pesaron por mi salario treinta piezas de plata.',
+                ntRef: 'Mateo 26:15',
+                ntText: '...¿Qué me queréis dar, y yo os lo entregaré? Y ellos le asignaron treinta piezas de plata.',
+                notes: 'El precio exacto de un esclavo según la ley judía.'
+            },
+            {
+                category: 'Sacrificio',
+                icon: '✝️',
+                topic: 'Manos y Pies Perforados',
+                otRef: 'Salmos 22:16',
+                otText: '...Horadaron mis manos y mis pies.',
+                ntRef: 'Juan 20:25',
+                ntText: '...Si no viere en sus manos la señal de los clavos, y metiere mi dedo...',
+                notes: 'Escrito siglos antes de que se inventara la crucifixión romana.'
+            },
+            {
+                category: 'Sacrificio',
+                icon: '✝️',
+                topic: 'Sorteo de sus Ropas',
+                otRef: 'Salmos 22:18',
+                otText: 'Repartieron entre sí mis vestidos, Y sobre mi ropa echaron suertes.',
+                ntRef: 'Mateo 27:35',
+                ntText: 'Cuando le hubieron crucificado, repartieron sus vestidos, echando suertes...',
+                notes: 'Cumplido con precisión por los soldados romanos al pie de la cruz.'
+            },
+            {
+                category: 'Sacrificio',
+                icon: '✝️',
+                topic: 'Sepultado con los Ricos',
+                otRef: 'Isaías 53:9',
+                otText: 'Y se dispuso con los impíos su sepultura, mas con los ricos fue en su muerte...',
+                ntRef: 'Mateo 27:57-60',
+                ntText: 'Vino un hombre rico de Arimatea, llamado José... y lo puso en su sepulcro nuevo...',
+                notes: 'A pesar de ser ejecutado como criminal, recibió un entierro honorable.'
+            },
+            {
+                category: 'Victoria',
+                icon: '✨',
+                topic: 'No dejado en el Sepulcro',
+                otRef: 'Salmos 16:10',
+                otText: 'Porque no dejarás mi alma en el Seol, Ni permitirás que tu santo vea corrupción.',
+                ntRef: 'Hechos 2:31-32',
+                ntText: 'Viéndolo antes, habló de la resurrección de Cristo... A este Jesús resucitó Dios.',
+                notes: 'La profecía central de la victoria sobre la muerte física.'
+            },
+            {
+                category: 'Victoria',
+                icon: '✨',
+                topic: 'Ascensión',
+                otRef: 'Salmos 68:18',
+                otText: 'Subiste a lo alto, cautivaste la cautividad...',
+                ntRef: 'Hechos 1:9',
+                ntText: '...viéndolo ellos, fue alzado, y le recibió una nube que le ocultó de sus ojos.',
+                notes: 'El retorno a la posición de autoridad divina.'
+            }
+        ];
+
+        // Core Interaction Handling: Render Prophecy Cards
+        function renderProphecies(filterCategory) {
+            const grid = document.getElementById('prophecy-grid');
+            grid.innerHTML = ''; // Clear current grid
+
+            const filteredData = filterCategory === 'Todas' 
+                ? prophecyData 
+                : prophecyData.filter(item => item.category === filterCategory);
+
+            filteredData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden hover:shadow-md transition-shadow duration-300 flex flex-col h-full';
+                
+                card.innerHTML = `
+                    <div class="p-4 border-b border-stone-100 bg-stone-50 flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1">
+                            ${item.icon} ${item.category}
+                        </span>
+                        <h3 class="font-bold text-stone-800 text-lg">${item.topic}</h3>
+                    </div>
+                    <div class="p-5 flex-grow space-y-4">
+                        <div class="relative">
+                            <div class="absolute -left-3 top-0 bottom-0 w-1 bg-amber-500 rounded-r"></div>
+                            <p class="text-xs font-bold text-stone-500 mb-1">PROFECÍA (A.T.) &bull; ${item.otRef}</p>
+                            <p class="text-stone-700 italic text-sm">"${item.otText}"</p>
+                        </div>
+                        <div class="relative mt-4">
+                            <div class="absolute -left-3 top-0 bottom-0 w-1 bg-stone-800 rounded-r"></div>
+                            <p class="text-xs font-bold text-stone-500 mb-1">CUMPLIMIENTO (N.T.) &bull; ${item.ntRef}</p>
+                            <p class="text-stone-700 text-sm">"${item.ntText}"</p>
+                        </div>
+                    </div>
+                    <div class="bg-stone-100 p-4 text-xs text-stone-600 border-t border-stone-200">
+                        <strong>Análisis:</strong> ${item.notes}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Core Interaction Handling: Filter Buttons Logic
+        function filterProphecies(category) {
+            // Update Active State on Buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+
+            // Re-render grid
+            renderProphecies(category);
+        }
+
+        // Chart.js Initialization
+        function initChart() {
+            const ctx = document.getElementById('prophecyChart').getContext('2d');
+            
+            // Calculate distribution from data
+            const counts = {
+                'Linaje': 0, 'Nacimiento': 0, 'Ministerio': 0, 'Sacrificio': 0, 'Victoria': 0
+            };
+            prophecyData.forEach(p => {
+                if(counts[p.category] !== undefined) counts[p.category]++;
+            });
+
+            const data = {
+                labels: ['Linaje', 'Nacimiento', 'Ministerio', 'Sacrificio', 'Victoria'],
+                datasets: [{
+                    data: [counts['Linaje'], counts['Nacimiento'], counts['Ministerio'], counts['Sacrificio'], counts['Victoria']],
+                    backgroundColor: [
+                        '#eab308', // yellow-500
+                        '#f59e0b', // amber-500
+                        '#d97706', // amber-600
+                        '#1c1917', // stone-900 (Sacrifice)
+                        '#fcd34d'  // amber-300
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            };
+
+            const config = {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for container constraints
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                },
+                                color: '#444'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' profecías listadas';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%' // Makes it a thinner doughnut
+                }
+            };
+
+            new Chart(ctx, config);
+        }
+
+        // Initialize App on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProphecies('Todas');
+            initChart();
+        });
+    </script>
+</body>
+</html>
